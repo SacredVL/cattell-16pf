@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест Кеттелла онлайн: 16 факторів особистості</title>
+<meta name="description" content="Безкоштовний тест Кеттелла: 128 тверджень, 15-20 хвилин. Профіль за 16 факторами особистості, п’ять глобальних факторів і найвиразніші риси. Розбір на пошту.">
+<meta property="og:title" content="Тест Кеттелла: 16 факторів особистості">
+<meta property="og:description" content="128 тверджень, 15-20 хвилин. Профіль за 16 факторами, глобальні фактори і що це означає в роботі.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%231A2130'/%3E%3Ccircle cx='15' cy='8' r='2.2' fill='%23E0A21B'/%3E%3Ccircle cx='19' cy='12.5' r='2.2' fill='%233E8E63'/%3E%3Ccircle cx='13' cy='17' r='2.2' fill='%23C8452D'/%3E%3Ccircle cx='21' cy='21.5' r='2.2' fill='%232F64A8'/%3E%3Ccircle cx='16' cy='26' r='2.2' fill='%238E4BB0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/ui.css">
+<style>
+  .flist { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+  .fl { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--mist-2); align-items: start; }
+  .fl .k { font-size: 18px; font-weight: 700; width: 44px; height: 32px; border-radius: 9px; display: grid; place-items: center; color: #fff; }
+  .fl b { display: block; font-size: 17px; }
+  .fl span { font-size: 15px; color: var(--ink-2); }
+  .art.play .pf-line { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 1.4s cubic-bezier(.3,.7,.2,1) .2s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .art.play .pf-line { animation: none; stroke-dashoffset: 0; } }
+
+  /* профиль 16 факторов */
+  .prof16 { display: grid; gap: 0; }
+  .pr { display: grid; grid-template-columns: 1fr minmax(260px, 1.25fr) 1fr; gap: 18px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--mist-2); }
+  .pr:last-child { border-bottom: 0; }
+  .pr .lo, .pr .hi { font-size: 15px; color: var(--muted); line-height: 1.25; }
+  .pr .lo { text-align: right; }
+  .pr .lo.on, .pr .hi.on { color: var(--ink); font-weight: 550; }
+  .pr .lo small, .pr .hi small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+  .track { position: relative; height: 30px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+  .track span { background: var(--mist); border-radius: 5px; font-size: 11px; color: #A9B2BF; display: grid; place-items: center; }
+  .track span.mid { background: var(--mist-2); }
+  .track span.on { color: #fff; font-weight: 700; font-size: 13px; }
+  .pr .fk { display: none; }
+  .prof-legend { display: grid; grid-template-columns: 1fr minmax(260px, 1.25fr) 1fr; gap: 18px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .prof-legend div:nth-child(2) { display: flex; justify-content: space-between; }
+  .glob { display: grid; gap: 4px; }
+  .gr { display: grid; grid-template-columns: 200px 1fr 40px; gap: 20px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--mist-2); }
+  .gr:last-child { border-bottom: 0; }
+  .gr b { font-size: 16px; display: block; }
+  .gr small { font-size: 13px; color: var(--muted); }
+  .gr .bi { position: relative; height: 12px; background: var(--mist); border-radius: 8px; }
+  .gr .bi::before { content: ''; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1.5px; background: #A9B2BF; }
+  .gr .bi i { position: absolute; top: -5px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); transform: translateX(-50%); transition: left .9s cubic-bezier(.2,.7,.2,1); left: 50%; }
+  .gr .ends { grid-column: 2; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: -8px; }
+  .gr .val { text-align: right; font-weight: 650; font-size: 20px; }
+  .gr p { grid-column: 2 / 4; font-size: 15px; color: var(--ink-2); margin-top: -4px; }
+  @media (prefers-reduced-motion: reduce) { .gr .bi i { transition: none; } }
+  .traits { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .trait { border-radius: 20px; padding: 24px; background: var(--mist); }
+  .trait .t { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .trait .k { font-size: 14px; font-weight: 700; min-width: 36px; height: 28px; padding: 0 6px; border-radius: 8px; display: grid; place-items: center; color: #fff; }
+  .trait h3 { font-size: 20px; }
+  .trait .s { font-size: 13px; color: var(--muted); }
+  .trait p { color: var(--ink-2); font-size: 15px; }
+  .trait p + p { margin-top: 10px; }
+  .sline { font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: .14em; font-variant-numeric: tabular-nums; margin-top: 18px; color: var(--ink); }
+  .sline-cap { font-size: 13px; color: var(--muted); letter-spacing: .02em; margin-top: 4px; }
+  .res-hero h1.long { font-size: clamp(28px, 3.4vw, 40px); }
+  .sample-mini { display: grid; gap: 6px; }
+  .sample-mini .pr { padding: 4px 0; border: 0; grid-template-columns: 1fr 1.6fr 1fr; gap: 10px; }
+  .sample-mini .pr .lo, .sample-mini .pr .hi { font-size: 13px; }
+  .sample-mini .track { height: 20px; gap: 2px; }
+  .sample-mini .track span { font-size: 0; }
+  @media (max-width: 960px) {
+    .flist { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .pr { grid-template-columns: 1fr 1fr; gap: 6px 10px; padding: 12px 0; }
+    .pr .track { grid-column: 1 / 3; grid-row: 2; height: 26px; }
+    .pr .lo { text-align: left; }
+    .pr .hi { text-align: right; }
+    .prof-legend { display: none; }
+    .gr { grid-template-columns: 1fr 36px; gap: 10px; }
+    .gr > div:first-child { grid-row: 1; grid-column: 1; }
+    .gr .val { grid-row: 1; grid-column: 2; }
+    .gr .bi { grid-row: 2; grid-column: 1 / 3; }
+    .gr .ends { grid-row: 3; grid-column: 1 / 3; margin-top: -2px; }
+    .gr p { grid-row: 4; grid-column: 1 / 3; }
+    .traits { grid-template-columns: 1fr; }
+    .sample-mini .pr { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="./" id="home-link">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#1A2130"/><path d="M9 8h6M9 12.5h10M9 17h4M9 21.5h12M9 26h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".35"/><circle cx="15" cy="8" r="2.2" fill="#E0A21B"/><circle cx="19" cy="12.5" r="2.2" fill="#3E8E63"/><circle cx="13" cy="17" r="2.2" fill="#C8452D"/><circle cx="21" cy="21.5" r="2.2" fill="#2F64A8"/><circle cx="16" cy="26" r="2.2" fill="#8E4BB0"/></svg>
+      <span class="brand-name">Тест Кеттелла</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Розділи">
+      <a href="#about">Про тест</a>
+      <a href="#factors">16 факторів</a>
+      <a href="#mail">Розбір на пошту</a>
+      <a href="#faq">Запитання</a>
+    </nav>
+    <button class="btn small" type="button" data-start id="top-cta">Пройти тест</button>
+    <span class="count num" id="count" hidden></span>
+  </div>
+</header>
+
+<div id="landing">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>16 факторів вашої особистості</h1>
+        <p class="lead">Тест Кеттелла за 15-20 хвилин складе ваш профіль за шістнадцятьма рисами, від теплоти до самоконтролю, і покаже, які з них найвиразніші. Розбір того, що це означає в роботі, надішлемо на пошту.</p>
+        <div class="cta">
+          <button class="btn" type="button" data-start>Пройти тест</button>
+          <p class="note">Безкоштовно. 128 коротких тверджень, правильних відповідей немає.</p>
+        </div>
+        <div class="resume" id="resume" hidden></div>
+      </div>
+      <div class="art play" id="hero-art"></div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap about">
+      <div class="text">
+        <div class="sec-head" style="margin-bottom:24px"><h2>Що показує тест Кеттелла</h2></div>
+        <p>Психолог Реймонд Кеттелл у 1940-х роках проаналізував тисячі слів, якими люди описують характер, і звів їх до 16 базових факторів. Кожен фактор це шкала між двома полюсами, наприклад, від стриманості до теплоти чи від спонтанності до самоконтролю.</p>
+        <p>Опитувальник 16PF досі використовують у профорієнтації, підборі персоналу і консультуванні. Оригінал платний, тому наша версія побудована на відкритому банку тверджень IPIP, який вимірює ті самі 16 шкал.</p>
+      </div>
+      <div class="gets">
+        <h3>Що ви отримаєте</h3>
+        <ul class="ticks">
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#1A2130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Профіль за 16 факторами на шкалах від 1 до 10</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#1A2130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>П’ять глобальних факторів: екстраверсія, тривожність, жорсткість, незалежність, самоконтроль</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#1A2130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Найвиразніші риси і що вони означають у роботі</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#1A2130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Три листи з розбором профілю і порадами</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="factors">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>16 факторів</h2>
+        <p>Жоден полюс не кращий за інший. Кожен має свої сильні сторони і ризики, а сенс має лише вся картина разом.</p>
+      </div>
+      <div class="flist" id="factors-list"></div>
+    </div>
+  </section>
+
+  <section class="block" id="read">
+    <div class="wrap read">
+      <div class="text">
+        <div class="sec-head" style="margin-bottom:24px"><h2>Як читати результат</h2></div>
+        <p>На кожен фактор припадає 8 тверджень. Відповіді перетворюються на бал від 1 до 10. Бали 1-3 тяжіють до лівого полюса, 8-10 до правого, 4-7 це середня зона, де людина поводиться по-різному залежно від ситуації.</p>
+        <p>Найцікавіше в профілі це крайні бали. Саме вони описують те, чим ви помітно відрізняєтеся від інших. З 16 первинних факторів також рахуються п’ять глобальних, які дають загальну картину.</p>
+      </div>
+      <div class="sample" aria-label="Приклад результату">
+        <p class="cap">Фрагмент профілю</p>
+        <div class="sample-mini" id="sample-rows"></div>
+        <p class="foot">Тепла, енергійна людина, яка не любить сидіти на місці і відкрита до нового.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="mail">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Розбір на пошту</h2>
+        <p>Після тесту результат з’явиться на екрані, а на пошту прийдуть три короткі листи. Відписатися можна в будь-якому з них.</p>
+      </div>
+      <ol class="series">
+        <li><div class="when"><i>1</i>Одразу після тесту</div><h3>Ваш профіль</h3><p>Бали за всіма 16 факторами і опис ваших найвиразніших рис.</p></li>
+        <li><div class="when"><i>2</i>Через 2 дні</div><h3>Глобальні фактори</h3><p>П’ять великих вимірів особистості і яке робоче середовище вам підходить.</p></li>
+        <li><div class="when"><i>3</i>Через 5 днів</div><h3>Риси в роботі</h3><p>Як ваші крайні риси допомагають і заважають, і що з цим робити.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap limits">
+      <div class="sec-head" style="margin:0"><h2>Чого тест не вимірює</h2></div>
+      <div>
+        <p>Це скорочена відкрита версія для самопізнання. Бали рахуються без порівняння з нормами на великій вибірці, тому показують, як ви описуєте себе, а не ваше місце серед інших людей.</p>
+        <p>Тест не ставить діагнозів і не оцінює здібності. Для підбору персоналу чи клінічних висновків потрібна повна стандартизована методика і фахівець.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head"><h2>Часті запитання</h2></div>
+      <div class="faq">
+        <details><summary>Чому стільки тверджень?</summary><p>16 рис складно надійно виміряти кількома питаннями. 8 тверджень на кожну дають стабільніший результат. Прогрес зберігається, тож тест можна пройти за кілька підходів.</p></details>
+        <details><summary>Скільки часу займе тест?</summary><p>Зазвичай 15-20 хвилин. Можна закрити вкладку і продовжити з того самого місця.</p></details>
+        <details><summary>Деякі твердження дуже схожі. Це помилка?</summary><p>Ні, так задумано. Кожна риса вимірюється кількома різними формулюваннями, і частина з них з протилежного боку. Це робить результат точнішим.</p></details>
+        <details><summary>Як часто обирати «важко сказати»?</summary><p>Тільки коли справді не можете визначитися. Якщо обирати цю відповідь часто, профіль вийде рівним і менш інформативним.</p></details>
+        <details><summary>Чим це відрізняється від Big Five?</summary><p>Big Five описує особистість п’ятьма широкими рисами. Модель Кеттелла детальніша, а її глобальні фактори близькі до п’яти рис Big Five. Тест на Big Five теж є на hr-mind.com.</p></details>
+        <details><summary>Що буде з моєю поштою?</summary><p>Надішлемо результат і ще два листи з розбором. Відписатися можна за посиланням у будь-якому листі, після цього листів не буде. Пошту не передаємо третім особам.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Складіть свій профіль за 16 факторами</h2>
+      <button class="btn" type="button" data-start>Пройти тест</button>
+    </div>
+  </section>
+</div>
+
+<main id="app" hidden>
+  <div class="pbar" id="pbar" aria-hidden="true"></div>
+  <div id="screen"></div>
+</main>
+
+<section class="dev-cta" aria-labelledby="dev-cta-h">
+  <div class="dev-cta-in">
+    <h2 id="dev-cta-h">Хочете такий тест для своїх клієнтів?</h2>
+    <p>Зроблю онлайн-тест, квіз або Telegram-бота під вашу методику. Результати клієнтів приходитимуть вам на пошту чи в Telegram, а сам тест приводитиме нових людей на консультації.</p>
+    <div class="dev-cta-row">
+      <a class="dev-cta-btn" href="https://order-coral-six.vercel.app/" target="_blank" rel="noopener" data-lead="Тест для клієнтів" data-lead-title="Хочете такий тест для своїх клієнтів?">Написати розробнику</a>
+      <a class="dev-cta-link" href="https://hr-mind.com/#tests">Усі тести</a>
+      <a class="dev-cta-link" href="https://hr-mind.com/#services">Усі послуги</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> <span class="brand-name">Тест Кеттелла</span></span>
+    <span>За моделлю 16 факторів Р. Кеттелла, твердження у стилі відкритого банку IPIP. Результат має ознайомчий характер.</span>
+  </div>
+</footer>
+<script src="/assets/js/lead.js" defer></script>
+<script type="module">
+import * as content from './lib/content.js';
+import { createTest } from './lib/engine.js';
+const { ORDER, FACTORS, GLOBAL_ORDER, GLOBALS, zone, N } = content;
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// ---------- заставка: профиль-линия ----------
+function heroArt() {
+  const demo = [7, 6, 5, 8, 7, 4, 8, 6, 3, 7, 4, 3, 8, 4, 5, 4];
+  const x0 = 30, x1 = 400, top = 20, step = 25;
+  const X = (v) => x0 + ((v - 1) / 9) * (x1 - x0);
+  const rows = ORDER.map((k, i) => {
+    const y = top + i * step;
+    const cells = Array.from({ length: 10 }, (_, c) => `<rect x="${X(c + 1) - 15}" y="${y - 9}" width="30" height="18" rx="5" fill="${c >= 3 && c <= 6 ? '#E2E7ED' : '#EEF1F4'}"/>`).join('');
+    return cells + `<text x="${x0 - 30}" y="${y + 5}" font-size="12" font-weight="650" fill="#6B7484">${k}</text>`;
+  }).join('');
+  const pts = demo.map((v, i) => `${X(v).toFixed(1)},${top + i * step}`).join(' ');
+  const dots = demo.map((v, i) => `<circle cx="${X(v)}" cy="${top + i * step}" r="7" fill="${FACTORS[ORDER[i]].color}" stroke="#fff" stroke-width="2.5"/>`).join('');
+  return `<svg viewBox="-12 0 430 420" role="img" aria-label="Приклад профілю за 16 факторами" font-family="Geologica, system-ui, sans-serif">${rows}
+    <polyline class="pf-line" pathLength="1000" points="${pts}" fill="none" stroke="#1A2130" stroke-width="2.5" stroke-linejoin="round"/>${dots}</svg>`;
+}
+
+// ---------- строка профиля ----------
+function profRow(k, st, compact = false) {
+  const f = FACTORS[k];
+  const z = zone(st);
+  const cells = Array.from({ length: 10 }, (_, c) => {
+    const v = c + 1;
+    const on = v === st;
+    return `<span class="${v >= 4 && v <= 7 ? 'mid' : ''}${on ? ' on' : ''}" ${on ? `style="background:${f.color}"` : ''}>${v}</span>`;
+  }).join('');
+  return `<div class="pr" aria-label="${esc(f.name)}: ${st} з 10">
+    <div class="lo${z === 'low' ? ' on' : ''}">${esc(f.low)}${compact ? '' : `<small>${k}-</small>`}</div>
+    <div class="track">${cells}</div>
+    <div class="hi${z === 'high' ? ' on' : ''}">${esc(f.high)}${compact ? '' : `<small>${k}+</small>`}</div>
+  </div>`;
+}
+
+// ---------- лендинг ----------
+$('#hero-art').innerHTML = heroArt();
+$('#factors-list').innerHTML = ORDER.map((k) => {
+  const f = FACTORS[k];
+  return `<div class="fl"><span class="k" style="background:${f.color}">${k}</span><div><b>${esc(f.name)}</b><span>${esc(f.low)} або ${esc(f.high.toLowerCase())}</span></div></div>`;
+}).join('');
+$('#sample-rows').innerHTML = [['A', 8], ['F', 7], ['Q1', 9], ['Q3', 3]].map(([k, v]) => profRow(k, v, true)).join('');
+
+// ---------- результат ----------
+function resultTop(r) {
+  return `<div class="res-hero" style="grid-template-columns:1fr">
+    <div>
+      <p class="label">${r.flat ? 'Ваш результат' : 'Ваші найвиразніші риси'}</p>
+      <h1 class="${r.name.length > 34 ? 'long' : ''}" style="margin-top:0">${esc(r.name)}</h1>
+      <p class="tagline">${esc(r.tagline)}.</p>
+      <p class="desc" style="max-width:46em">${esc(r.desc)}</p>
+      <div class="sline num" aria-label="Бали за факторами">${esc(r.stenLine)}</div>
+      <p class="sline-cap">Бали за факторами ${ORDER.join(' ')}, X означає 10</p>
+    </div>
+  </div>`;
+}
+
+function resultBody(r) {
+  const traits = r.flat ? ORDER.slice().sort((a, b) => Math.abs(r.st[b] - 5.5) - Math.abs(r.st[a] - 5.5)).slice(0, 4) : r.top;
+  return `
+  <section class="r-sec">
+    <h2>Ваш профіль за 16 факторами</h2>
+    <p class="sub">Бал від 1 до 10. Середня зона 4-7 позначена темнішим. Що ближче бал до краю, то виразніше риса.</p>
+    <div class="prof-legend"><div></div><div><span>1</span><span>середня зона</span><span>10</span></div><div></div></div>
+    <div class="prof16">${ORDER.map((k) => profRow(k, r.st[k])).join('')}</div>
+  </section>
+
+  <section class="r-sec">
+    <h2>${r.flat ? 'Риси, що трохи виділяються' : 'Що означають ваші риси'}</h2>
+    <p class="sub">Фактори, найдальші від середини шкали, і як вони проявляються в роботі.</p>
+    <div class="traits">${traits.map((k) => {
+      const f = FACTORS[k], hi = r.st[k] >= 6;
+      return `<article class="trait">
+        <div class="t"><span class="k" style="background:${f.color}">${k}${hi ? '+' : '-'}</span><div><h3>${esc(hi ? f.high : f.low)}</h3><span class="s">${esc(f.name)}, ${r.st[k]} з 10</span></div></div>
+        <p>${esc(hi ? f.highText : f.lowText)}</p>
+        <p><b style="color:var(--ink)">У роботі.</b> ${esc(hi ? f.highWork : f.lowWork)}</p>
+      </article>`;
+    }).join('')}</div>
+  </section>
+
+  <section class="r-sec">
+    <h2>П’ять глобальних факторів</h2>
+    <p class="sub">Кеттелл помітив, що первинні фактори групуються в п’ять великих вимірів. Тут вони пораховані як середнє пов’язаних факторів.</p>
+    <div class="glob">${GLOBAL_ORDER.map((k) => {
+      const g = GLOBALS[k], v = r.g[k], z = zone(v);
+      return `<div class="gr">
+        <div><b>${esc(g.name)}</b><small>${esc(g.parts.map((p) => p.replace('-', '')).join(', '))}</small></div>
+        <div class="bi"><i data-left="${((v - 1) / 9) * 100}"></i></div>
+        <div class="val num">${v}</div>
+        <div class="ends"><span>${esc(g.low)}</span><span>${esc(g.high)}</span></div>
+        <p>${esc(g[z + 'Text'])}</p>
+      </div>`;
+    }).join('')}</div>
+  </section>`;
+}
+
+createTest({
+  content,
+  hooks: {
+    introText: `Перед вами ${N} коротких тверджень. Оцініть, наскільки точно кожне описує вас. Відповідайте про те, яким ви є зазвичай, а не яким хотілося б бути.`,
+    introExample: { text: 'Легко заговорюю з незнайомими людьми' },
+    introPick: 3,
+    introSteps: [
+      'Відповідайте за першим відчуттям, перша реакція зазвичай найточніша.',
+      '«Важко сказати» обирайте, лише коли справді не можете визначитися.',
+      'Прогрес зберігається, тест можна пройти за кілька підходів.',
+    ],
+    series: [
+      { when: 'Одразу', text: 'Профіль за 16 факторами і ваші найвиразніші риси' },
+      { when: 'Через 2 дні', text: 'П’ять глобальних факторів і робоче середовище, що вам підходить' },
+      { when: 'Через 5 днів', text: 'Як ваші крайні риси допомагають і заважають у роботі' },
+    ],
+    gateLead: 'Куди надіслати результат? Покажемо його одразу на екрані і продублюємо на пошту разом з описом ваших найвиразніших рис.',
+    consent: 'Я погоджуюся отримати результат і серію з трьох листів з розбором. Відписатися можна в будь-якому листі.',
+    mailbox: { title: 'Розбір профілю на пошту', text: 'Надішлемо результат, а потім два листи. Про п’ять глобальних факторів і про те, як ваші риси проявляються в роботі.' },
+    smallPrint: 'Це скорочена відкрита версія для самопізнання, бали рахуються без порівняння з нормами. Тест не ставить діагнозів і не замінює повну стандартизовану методику з фахівцем.',
+    resultTop,
+    resultBody,
+    afterResult: (r, root) => { root.querySelectorAll('.bi i').forEach((el) => { el.style.left = el.dataset.left + '%'; }); },
+  },
+});
+</script>
+</body>
+</html>
